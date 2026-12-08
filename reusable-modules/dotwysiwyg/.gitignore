@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.packages/
+.build-profile/
+artifacts/
+*.user
+*.suo
+.vs/
+*.nupkg
+*.snupkg

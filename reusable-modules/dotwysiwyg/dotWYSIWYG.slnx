@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/DotWYSIWYG.Avalonia/DotWYSIWYG.Avalonia.csproj" />
+  <Project Path="samples/DotWYSIWYG.Demo/DotWYSIWYG.Demo.csproj" />
+  <Project Path="tests/DotWYSIWYG.Verification/DotWYSIWYG.Verification.csproj" />
+</Solution>

@@ -1,0 +1,12 @@
+dotWYSIWYG
+
+Extracted and adapted from the C# iCreate editor's RichTextHost,
+TextEditWindow and inline text-editing toolbar implementation.
+
+This module contains the editor and Windows RichEdit integration only.
+No legacy C++ sources, LED program models, media assets, player binaries,
+device configuration or customer documents are included.
+
+The module is distributed under the repository's Apache License 2.0.
+Avalonia and the .NET/Windows desktop runtime are external dependencies;
+their respective licenses and runtime requirements continue to apply.

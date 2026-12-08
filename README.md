@@ -1,10 +1,11 @@
 # reusable-modules
 engineering-library
 
-## 模块索引
+## ģ������
 
-普通功能模块放在 `reusable-modules/<模块名>/`。自建 Codex 技能按名称分别放在 `reusable-modules/skills/<技能名>/`，每个技能在索引中单独登记。
+��ͨ����ģ����� `reusable-modules/<ģ����>/`���Խ� Codex ���ܰ����Ʒֱ���� `reusable-modules/skills/<������>/`��ÿ�������������е����Ǽǡ�
 
-| 模块名称 | 功能关键词 | 语言 | 平台 |
+| ģ������ | ���ܹؼ��� | ���� | ƽ̨ |
 | --- | --- | --- | --- |
-| [reusable-modules](./reusable-modules/skills/reusable-modules/README.md) | Codex Skill、reusable-modules、模块上传、模块更新、模块检索、跨项目复用 | Markdown、YAML | Codex（已在 Windows 验证） |
+| [reusable-modules](./reusable-modules/skills/reusable-modules/README.md) | Codex Skill��reusable-modules��ģ���ϴ���ģ����¡�ģ�����������Ŀ���� | Markdown��YAML | Codex������ Windows ��֤�� |
+| [dotWYSIWYG](./reusable-modules/dotwysiwyg/README.md) | ���ı��༭�������������á�WYSIWYG��RTF��RichEdit��Avalonia��������ɫ��������� | C# | Windows / .NET 10 / Avalonia 12.1.4 |
