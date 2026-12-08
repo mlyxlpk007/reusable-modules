@@ -3,8 +3,8 @@ engineering-library
 
 ## 模块索引
 
-每个模块各占仓库内 `reusable-modules/` 下的一个目录。`reusable-modules/skill/` 存放维护本库的 Codex 技能。
+普通功能模块放在 `reusable-modules/<模块名>/`。自建 Codex 技能按名称分别放在 `reusable-modules/skills/<技能名>/`，每个技能在索引中单独登记。
 
 | 模块名称 | 功能关键词 | 语言 | 平台 |
 | --- | --- | --- | --- |
-| [可复用模块库技能](./reusable-modules/skill/README.md) | Codex Skill、reusable-modules、模块上传、模块更新、模块检索、跨项目复用 | Markdown、YAML | Codex（已在 Windows 验证） |
+| [reusable-modules](./reusable-modules/skills/reusable-modules/README.md) | Codex Skill、reusable-modules、模块上传、模块更新、模块检索、跨项目复用 | Markdown、YAML | Codex（已在 Windows 验证） |

@@ -1,10 +1,10 @@
-# 可复用模块库技能
+# reusable-modules
 
-在任意项目中调用 `$reusable-modules`，可以把已有功能发布到 `mlyxlpk007/reusable-modules`，也可以从库里选取模块并接入当前工程。`engineering-library` 是这个库的别名。[模块索引](../../README.md#模块索引)
+在任意项目中调用 `$reusable-modules`，可以把已有功能发布到 `mlyxlpk007/reusable-modules`，也可以从库里选取模块并接入当前工程。`engineering-library` 是这个库的别名。[模块索引](../../../README.md#模块索引)
 
 ## 安装
 
-将仓库 `reusable-modules/skill/` 中的内容复制到 `~/.codex/skills/reusable-modules/`。如果设置了 `CODEX_HOME`，目标位置是该目录下的 `skills/reusable-modules/`。安装后，`SKILL.md`、`agents/` 和 `assets/` 位于同一级。打开项目的新聊天，输入 `$reusable-modules` 即可调用。
+将仓库内 `reusable-modules/skills/reusable-modules/` 整个目录复制到 Codex 用户技能目录，默认位置是 `~/.codex/skills/`。如果设置了 `CODEX_HOME`，则复制到该位置的 `skills/` 子目录。安装后应能在技能目录中找到 `reusable-modules/SKILL.md`。打开项目的新聊天，输入 `$reusable-modules` 即可调用。
 
 ## 调用示例
 

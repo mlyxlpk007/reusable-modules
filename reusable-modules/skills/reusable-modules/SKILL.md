@@ -3,11 +3,11 @@ name: reusable-modules
 description: 把当前工程已实现的指定功能上传或更新到 GitHub 可复用模块库，或从 engineering-library 的模块索引查找已有实现，核对依赖与接口后接入当前工程。
 ---
 
-# 可复用模块库
+# reusable-modules
 
 `engineering-library` 是 `mlyxlpk007/reusable-modules` 的别名。以下路径均从 GitHub 仓库首页算起。仓库根目录的 `README.md` 是统一索引，普通模块各占仓库内的 `reusable-modules/<模块名>/`。[GitHub 仓库](https://github.com/mlyxlpk007/reusable-modules)
 
-本技能与普通模块同级，发布目录是 `reusable-modules/skill/`。将本地技能目录的内容直接放入该目录，入口为 `reusable-modules/skill/SKILL.md`，`agents/` 和 `assets/` 与入口同级。模块说明写入 `reusable-modules/skill/README.md`。
+每个自建 Codex 技能也是一个独立的复用模块。读取其 `SKILL.md` 开头的 `name`，将文件发布到 `reusable-modules/skills/<技能名>/`。`SKILL.md` 直接放在同名目录中，保留 `agents/`、`assets/` 等配套文件的相对路径。模块说明写入同目录的 `README.md`，在根索引中按技能名单独登记。本技能名为 `reusable-modules`，入口为 `reusable-modules/skills/reusable-modules/SKILL.md`。
 
 用户指定「上传」或「更新」时发布该功能。指定「复用」或「接入」时在当前工程完成集成。仅询问库里有没有某项功能时，返回匹配结果和模块链接。
 
