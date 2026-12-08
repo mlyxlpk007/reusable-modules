@@ -5,21 +5,23 @@ description: 把当前工程已实现的指定功能上传或更新到 GitHub �
 
 # 可复用模块库
 
-`engineering-library` 是 `mlyxlpk007/reusable-modules` 的别名。上传与复用共用仓库根目录的 `README.md`。每个模块在根目录下有自己的子目录。[GitHub 仓库](https://github.com/mlyxlpk007/reusable-modules)
+`engineering-library` 是 `mlyxlpk007/reusable-modules` 的别名。以下路径均从 GitHub 仓库首页算起。仓库根目录的 `README.md` 是统一索引，普通模块各占仓库内的 `reusable-modules/<模块名>/`。[GitHub 仓库](https://github.com/mlyxlpk007/reusable-modules)
+
+本技能与普通模块同级，发布目录是 `reusable-modules/skill/`。将本地技能目录的内容直接放入该目录，入口为 `reusable-modules/skill/SKILL.md`，`agents/` 和 `assets/` 与入口同级。模块说明写入 `reusable-modules/skill/README.md`。
 
 用户指定「上传」或「更新」时发布该功能。指定「复用」或「接入」时在当前工程完成集成。仅询问库里有没有某项功能时，返回匹配结果和模块链接。
 
 ## 上传或更新
 
 1. 从当前工程中该功能的真实调用点追到实现和构建配置。收集可接入所需的源码、公共头文件、资源和构建片段，保留适用的许可证声明。把宿主提供的 SDK、配置或回调列为依赖。逐项核对待发布文件，排除无关业务、密钥、客户配置和构建产物。
-2. 读取模块库最新默认分支的根索引和目录，按功能及接口识别已有模块。更新时沿用原目录，先对比库内实现，保留仍适用的修复和平台适配。新增时在根目录使用稳定的小写连字符名称，例如 `rs485-serial/`。使用 Git 时在模块库自己的检出目录操作，并核对推送地址。
+2. 读取模块库最新默认分支的根索引和 `reusable-modules/` 目录，按功能及接口识别已有模块。更新时沿用模块的索引路径，先对比库内实现，保留仍适用的修复和平台适配。新增普通模块时使用稳定的小写连字符目录名，例如 `reusable-modules/rs485-serial/`。使用 Git 时在模块库自己的检出目录操作，并核对推送地址。
 3. 将源码放入选定目录，保留构建所依赖的相对路径。新建 `<模块目录>/README.md` 时填写[模块 README 模板](assets/module-readme.md)。更新时同步修订受影响的实现说明、依赖、接口和调用示例。以实际代码和构建文件为依据。
 4. 在根 `README.md` 维护下表的四项信息。首次发布时在原有介绍后添加索引。以后按模块目录定位原行，更新同一条记录，保留其他模块及索引外的内容。模块名称链接到模块 README，关键词应包含项目中常用的检索词。
 
    ```markdown
    | 模块名称 | 功能关键词 | 语言 | 平台 |
    | --- | --- | --- | --- |
-   | [RS485 串口](./rs485-serial/README.md) | RS485、串口、半双工 | C | 嵌入式 Linux |
+   | [RS485 串口](./reusable-modules/rs485-serial/README.md) | RS485、串口、半双工 | C | 嵌入式 Linux |
    ```
 
    此行仅演示格式。实际名称、关键词、语言和平台取自所选模块。
