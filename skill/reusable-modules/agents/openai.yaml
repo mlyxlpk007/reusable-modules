@@ -1,0 +1,3 @@
+interface:
+  display_name: "可复用模块库"
+  short_description: "上传或更新工程中已实现的功能模块，按索引检索模块并接入其他工程。"
