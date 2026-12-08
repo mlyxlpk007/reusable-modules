@@ -68,9 +68,9 @@ public sealed class RichTextEditor : UserControl, IDisposable
         NativeHost = new NativeRichTextHost { Name = "RichTextContent", MinHeight = 120 };
         var tools = new WrapPanel { Orientation = Orientation.Horizontal };
         var editing = new WrapPanel { Orientation = Orientation.Horizontal };
-        AddAsync(tools, "Open��", "Open", OpenAsync);
-        AddAsync(tools, "Save RTF��", "Save", SaveAsync);
-        Add(tools, "Font��", "Font", PickFont);
+        AddAsync(tools, "Open…", "Open", OpenAsync);
+        AddAsync(tools, "Save RTF…", "Save", SaveAsync);
+        Add(tools, "Font…", "Font", PickFont);
         foreach (var item in new[] { ("B", "Bold", Drawing.FontStyle.Bold), ("I", "Italic", Drawing.FontStyle.Italic), ("U", "Underline", Drawing.FontStyle.Underline) })
         {
             var toggle = new ToggleButton { Content = item.Item1, Name = item.Item2, MinWidth = 32, MinHeight = 32, Margin = new Thickness(0, 0, 6, 4) };
@@ -81,7 +81,7 @@ public sealed class RichTextEditor : UserControl, IDisposable
         binary.IsCheckedChanged += (_, _) => { if (!loading) BinaryTextColor = binary.IsChecked == true; };
         ToolTip.SetTip(binary, "Renderer option: each RGB component below 100 becomes 0; 100 or above becomes 255. Editing colors remain unchanged.");
         tools.Children.Add(binary); commands.Add(binary);
-        AddAsync(tools, "Color��", "Color", PickColorAsync);
+        AddAsync(tools, "Color…", "Color", PickColorAsync);
         foreach (var item in new[] { ("Left", Forms.HorizontalAlignment.Left), ("Center", Forms.HorizontalAlignment.Center), ("Right", Forms.HorizontalAlignment.Right) })
             Add(tools, item.Item1, "Align" + item.Item1, () => SetAlignment(item.Item2));
         Add(editing, "Cut", "Cut", () => { NativeEditor.Cut(); CommitFormatting(); FocusEditor(); });
@@ -90,8 +90,8 @@ public sealed class RichTextEditor : UserControl, IDisposable
         undo = Add(editing, "Undo", "Undo", Undo);
         redo = Add(editing, "Redo", "Redo", Redo);
         Add(editing, "Select all", "SelectAll", () => { NativeEditor.SelectAll(); FocusEditor(); });
-        effects = AddAsync(editing, "Effects��", "Effects", () => ApplyExtensionAsync(effectsEditor)); effects.IsVisible = false;
-        layout = AddAsync(editing, "Layout��", "Layout", () => ApplyExtensionAsync(layoutEditor)); layout.IsVisible = false;
+        effects = AddAsync(editing, "Effects…", "Effects", () => ApplyExtensionAsync(effectsEditor)); effects.IsVisible = false;
+        layout = AddAsync(editing, "Layout…", "Layout", () => ApplyExtensionAsync(layoutEditor)); layout.IsVisible = false;
         var body = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto,Auto"), RowSpacing = 8 };
         body.Children.Add(tools); Grid.SetRow(editing, 1); body.Children.Add(editing);
         var surface = new Border { Background = Brushes.Black, BorderBrush = Brush.Parse("#4D577E"), BorderThickness = new Thickness(1), Padding = new Thickness(8), Child = NativeHost };
@@ -188,7 +188,7 @@ public sealed class RichTextEditor : UserControl, IDisposable
         using var font = NativeEditor.SelectionFont;
         foreach (var pair in toggles) pair.Value.IsChecked = font is not null && (font.Style & pair.Key) != 0;
         undo.IsEnabled = !busy && NativeEditor.CanUndo; redo.IsEnabled = !busy && NativeEditor.CanRedo;
-        status.Text = $"{NativeEditor.TextLength} characters �� {NativeEditor.Lines.Length} lines �� " + (font is null ? "Mixed fonts" : $"{font.Name} {font.SizeInPoints:0.#} pt") + "  |  Ctrl+O Open �� Ctrl+S Save";
+        status.Text = $"{NativeEditor.TextLength} characters · {NativeEditor.Lines.Length} lines · " + (font is null ? "Mixed fonts" : $"{font.Name} {font.SizeInPoints:0.#} pt") + "  |  Ctrl+O Open · Ctrl+S Save";
     }
     private Button Add(Panel parent, string text, string name, Action click)
     {

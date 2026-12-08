@@ -35,12 +35,12 @@ public sealed class DemoApp : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var editor = new RichTextEditor();
-            editor.LoadDocument(new RichTextDocument("Welcome to dotWYSIWYG\n�ɸ��õ� Avalonia ���ı��༭��"));
-            var state = new TextBlock { Text = "RTF document �� Windows RichEdit compatibility", Margin = new Thickness(0, 8) };
-            var modal = new Button { Content = "Edit a document copy��" };
+            editor.LoadDocument(new RichTextDocument("Welcome to dotWYSIWYG\n可复用的 Avalonia 富文本编辑器"));
+            var state = new TextBlock { Text = "RTF document · Windows RichEdit compatibility", Margin = new Thickness(0, 8) };
+            var modal = new Button { Content = "Edit a document copy…" };
             var window = new Window
             {
-                Title = "dotWYSIWYG �� standalone example", Width = 1120, Height = 760,
+                Title = "dotWYSIWYG · standalone example", Width = 1120, Height = 760,
                 MinWidth = 760, MinHeight = 480, WindowStartupLocation = WindowStartupLocation.CenterScreen
             };
             var layout = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto"), Margin = new Thickness(18), RowSpacing = 10 };
@@ -48,7 +48,7 @@ public sealed class DemoApp : Application
             heading.Children.Add(new TextBlock { Text = "dotWYSIWYG", FontSize = 22, FontWeight = Avalonia.Media.FontWeight.SemiBold });
             heading.Children.Add(modal); layout.Children.Add(heading);
             Grid.SetRow(editor, 1); layout.Children.Add(editor); Grid.SetRow(state, 2); layout.Children.Add(state); window.Content = layout;
-            editor.DocumentChanged += _ => state.Text = $"RTF length: {editor.GetDocument().Rtf.Length} �� Binary RGB metadata: {editor.BinaryTextColor}";
+            editor.DocumentChanged += _ => state.Text = $"RTF length: {editor.GetDocument().Rtf.Length} · Binary RGB metadata: {editor.BinaryTextColor}";
             modal.Click += async (_, _) =>
             {
                 var accepted = await RichTextEditorDialog.ShowAsync(window, editor.GetDocument());

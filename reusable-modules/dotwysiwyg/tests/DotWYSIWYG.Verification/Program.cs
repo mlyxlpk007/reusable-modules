@@ -57,7 +57,7 @@ public sealed class VerificationApp : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var editor = new RichTextEditor();
-            var window = new Window { Title = "dotWYSIWYG �� native verification", Width = 1120, Height = 760, ShowInTaskbar = false, Content = editor };
+            var window = new Window { Title = "dotWYSIWYG · native verification", Width = 1120, Height = 760, ShowInTaskbar = false, Content = editor };
             window.Opened += async (_, _) =>
             {
                 try { await Task.Delay(500); await Verification.RunAsync(window, editor, Program.OutputDirectory); }
@@ -106,24 +106,24 @@ internal static class Verification
             editor.DocumentChanged += Changed;
             try
             {
-                editor.LoadDocument(new RichTextDocument("�����ı� �� Load text")); await Pulse();
+                editor.LoadDocument(new RichTextDocument("加载文本 · Load text")); await Pulse();
                 var current = editor.GetDocument(); editor.LoadDocument(current); await Pulse(); editor.CommitFormatting();
                 Require(events == 0, $"Loading emitted {events} user-edit notifications.");
                 Require(!rich.CanUndo, "Loading preserved an unrelated undo history.");
-                Require(rich.Text == "�����ı� �� Load text" && current.Rtf.StartsWith(@"{\rtf", StringComparison.Ordinal), "Plain-text input was not normalized to readable RTF.");
+                Require(rich.Text == "加载文本 · Load text" && current.Rtf.StartsWith(@"{\rtf", StringComparison.Ordinal), "Plain-text input was not normalized to readable RTF.");
             }
             finally { editor.DocumentChanged -= Changed; }
         });
         await Run("Mixed Chinese/Latin text, fonts, colors and paragraph alignment round-trip", async () =>
         {
             var document = MixedDocument(); editor.LoadDocument(document); await Pulse();
-            Require(rich.Text == "Alpha ����\nMixed RTF", "Unicode text did not round-trip.");
+            Require(rich.Text == "Alpha 中文\nMixed RTF", "Unicode text did not round-trip.");
             rich.Select(0, 5); Require(rich.SelectionColor.ToArgb() == Drawing.Color.Red.ToArgb(), "Latin selected range lost red color.");
             Require(rich.SelectionFont?.Bold == true, "Latin selected range lost bold font.");
             rich.Select(6, 2); Require(rich.SelectionColor.ToArgb() == Drawing.Color.Blue.ToArgb() && rich.SelectionFont?.Italic == true, "Chinese selected range lost its distinct font/color.");
             rich.Select(0, 0); Require(rich.SelectionAlignment == Forms.HorizontalAlignment.Center, "First paragraph center alignment was lost.");
             rich.Select(rich.TextLength - 1, 0); Require(rich.SelectionAlignment == Forms.HorizontalAlignment.Right, "Second paragraph right alignment was lost.");
-            var detached = editor.GetDocument(); editor.LoadDocument(detached); await Pulse(); Require(rich.Text.Contains("����", StringComparison.Ordinal), "A second RTF load corrupted Unicode.");
+            var detached = editor.GetDocument(); editor.LoadDocument(detached); await Pulse(); Require(rich.Text.Contains("中文", StringComparison.Ordinal), "A second RTF load corrupted Unicode.");
         });
         await Run("Color, font and paragraph-only changes notify, identical commits do not", async () =>
         {
@@ -168,8 +168,8 @@ internal static class Verification
             string rtfFile = Path.Combine(output, "roundtrip.rtf"), textFile = Path.Combine(output, "roundtrip.txt");
             editor.SaveFile(rtfFile); editor.SaveFile(textFile); Require(File.ReadAllText(rtfFile).StartsWith(@"{\rtf", StringComparison.Ordinal), "RTF file was not RTF.");
             editor.LoadDocument(new RichTextDocument("replacement")); editor.LoadFile(rtfFile); await Pulse();
-            rich.Select(6, 2); Require(rich.Text.Contains("����", StringComparison.Ordinal) && rich.SelectionColor.ToArgb() == Drawing.Color.Blue.ToArgb(), "RTF file lost Unicode or mixed colors.");
-            editor.LoadFile(textFile); await Pulse(); Require(rich.Text == "Alpha ����\nMixed RTF", "Plain UTF-8 file round trip changed text.");
+            rich.Select(6, 2); Require(rich.Text.Contains("中文", StringComparison.Ordinal) && rich.SelectionColor.ToArgb() == Drawing.Color.Blue.ToArgb(), "RTF file lost Unicode or mixed colors.");
+            editor.LoadFile(textFile); await Pulse(); Require(rich.Text == "Alpha 中文\nMixed RTF", "Plain UTF-8 file round trip changed text.");
         });
         await Run("Invalid RTF file cannot replace the current document; TXT remains literal", async () =>
         {
@@ -278,7 +278,7 @@ internal static class Verification
 
     private static RichTextDocument MixedDocument()
     {
-        using var rich = new Forms.RichTextBox { Font = new Drawing.Font("Tahoma", 11), ForeColor = Drawing.Color.Lime, Text = "Alpha ����\nMixed RTF" };
+        using var rich = new Forms.RichTextBox { Font = new Drawing.Font("Tahoma", 11), ForeColor = Drawing.Color.Lime, Text = "Alpha 中文\nMixed RTF" };
         rich.Select(0, 5); using var first = new Drawing.Font("Arial", 14, Drawing.FontStyle.Bold); rich.SelectionFont = first; rich.SelectionColor = Drawing.Color.Red;
         rich.Select(6, 2); using var second = new Drawing.Font("Microsoft YaHei UI", 12, Drawing.FontStyle.Italic); rich.SelectionFont = second; rich.SelectionColor = Drawing.Color.Blue;
         rich.Select(0, 0); rich.SelectionAlignment = Forms.HorizontalAlignment.Center;
