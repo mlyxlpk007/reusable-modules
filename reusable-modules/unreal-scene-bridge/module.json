@@ -1,0 +1,15 @@
+{
+  "name": "unreal-scene-bridge",
+  "displayName": "3D 场景数据与视频交互桥",
+  "version": "1.0.0",
+  "sourceProject": "Sports Digital Twin",
+  "sourceRevision": "aef92cf48683a5776fa52e07143de9d8a6377504",
+  "sourceIncludesWorkingTreeChanges": true,
+  "extractedOn": "2026-12-08",
+  "languages": ["C++", "C#", "JavaScript", "Python", "HLSL"],
+  "platform": "Unreal Engine 5.8 on Windows; .NET 8; modern WebRTC browser",
+  "entryPoints": ["unreal/Plugins/SportsTwinRuntime/SportsTwinRuntime.uplugin", "control/", "web/"],
+  "controlPlane": "HTTP JSON and versioned static LED frames",
+  "mediaPlane": "GPU RenderTarget -> Pixel Streaming 2 -> signalling/SFU -> browser",
+  "excludes": ["sports rule engine", "arena assets", "team/player assets", "engine binaries", "production SFU deployment"]
+}

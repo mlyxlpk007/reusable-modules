@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-08",
+  "sourceProject": "Sports_Digital_Twin",
+  "files": [
+    {
+      "output": "SceneBridge.Control/CameraPtzCommandStore.cs",
+      "source": "src/SportsTwin.Modules.Cameras/CameraPtzCommandStore.cs",
+      "sourceSha256": "f970274c29d7463196d5f66a0d213a81ee8c9ff0768d760243f7b5cedcd6d709"
+    },
+    {
+      "output": "SceneBridge.Control/CameraFrameStore.cs",
+      "source": "src/SportsTwin.Modules.Cameras/CameraFrameStore.cs",
+      "sourceSha256": "87ca92584c10759c830d8da5c399464cd2898558fa7c19ded3cb640ee3d17840"
+    },
+    {
+      "output": "SceneBridge.Control/DirectorService.cs",
+      "source": "src/SportsTwin.Modules.Media/DirectorService.cs",
+      "sourceSha256": "6954fba28c8a1022ebb8102aad8fa3a742ffab8445c7599b0e1948607940b2c2"
+    },
+    {
+      "output": "SceneBridge.Control/VideoMatrix.cs",
+      "source": "src/SportsTwin.Modules.Media/VideoMatrix.cs",
+      "sourceSha256": "f72a300dbbaac17a4b4d7c5720343b7e1282e9f97663d7ad090b9a29db2a36ee"
+    },
+    {
+      "output": "SceneBridge.Control/LedFrameStore.cs",
+      "source": "src/SportsTwin.Modules.Displays/LedFrameStore.cs",
+      "sourceSha256": "05e2d62fbc8b71a4988f899730a0d44017e24af81bd19f17a34cbc9a65a49209"
+    },
+    {
+      "reference": "contracts/camera.proto",
+      "sourceSha256": "15eede10f75aa078abe3737bd57bb8d99291786f9825751ae4801ad87d633eb7"
+    },
+    {
+      "reference": "contracts/media_control.proto",
+      "sourceSha256": "dde1d9576063f95db3a9a5bb68af7559df207b3c8b9ebd331b7118ef7561a175"
+    },
+    {
+      "reference": "src/SportsTwin.Host/DirectorEndpoints.cs",
+      "sourceSha256": "18cf9a3faec2e08cdc684b3551eb00a7c4392111e1362b585083ab19b85c7abf"
+    },
+    {
+      "reference": "src/SportsTwin.Host/ProgramLedRouteState.cs",
+      "sourceSha256": "8804a12cbb9861b3b3b83d4cae1b82d10790ed9e3493940b2a54d1a121f35af4"
+    },
+    {
+      "reference": "src/SportsTwin.Host/Program.cs",
+      "sourceSha256": "971e0405a2bfea0a0f604f2ac289ce5b8cf882328bb5455dce4da4c52562f4ba"
+    }
+  ],
+  "changes": [
+    "Namespace isolated as UnrealSceneBridge.Control; source gameplay project is not modified.",
+    "Scene IDs/display definitions moved to explicit SceneBridgeOptions.",
+    "JSON-only records replace camera/media generated protobuf types; binary Protobuf is not provided.",
+    "PostgreSQL interfaces retained with sample in-memory adapters; no NATS/sports rules.",
+    "PTZ sequence allocation/append is atomic; optional epoch handshake added.",
+    "Raw LED frame dimension arithmetic/body size limited; caller-owned buffers copied on submission.",
+    "Director operation sequencing preserved; host application acknowledgement is not UE render acknowledgement."
+  ]
+}

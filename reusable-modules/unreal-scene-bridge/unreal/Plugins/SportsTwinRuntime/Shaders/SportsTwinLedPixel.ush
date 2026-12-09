@@ -1,0 +1,204 @@
+#ifndef SPORTS_TWIN_LED_PIXEL_USH
+#define SPORTS_TWIN_LED_PIXEL_USH
+
+struct FSportsTwinLedResult
+{
+    float3 Emissive;
+    float PackageMask;
+};
+
+float SportsTwinLedDisk(float2 localPixelUv, float2 center, float radius, float feather)
+{
+    float distanceToCenter = length(localPixelUv - center);
+    return 1.0 - smoothstep(radius - feather, radius + feather, distanceToCenter);
+}
+
+FSportsTwinLedResult SportsTwinEvaluateLedPixel(
+    Texture2D canvasTexture,
+    SamplerState canvasSampler,
+    float2 displayUv,
+    float2 logicalResolution,
+    float4 canvasRegionUv,
+    float3 whiteBalance,
+    float gamma,
+    float emitterRadius,
+    float subpixelSpread,
+    float edgeFeather,
+    float intensityScale,
+    float pixelGroupSize,
+    float antiAliasStart,
+    float antiAliasEnd,
+    float farFieldFillRatio)
+{
+    float2 safeLogicalResolution = max(logicalResolution, float2(1.0, 1.0));
+    float safePixelGroupSize = max(pixelGroupSize, 1.0);
+    float2 groupResolution = safeLogicalResolution / safePixelGroupSize;
+    float2 groupCoordinate = displayUv * groupResolution;
+    float2 groupPixel = floor(groupCoordinate);
+    float2 localGroupUv = frac(groupCoordinate) - 0.5;
+
+    float2 samplePixel = groupPixel * safePixelGroupSize + safePixelGroupSize * 0.5;
+    float2 sampleDisplayUv = samplePixel / safeLogicalResolution;
+    float2 canvasUv = lerp(canvasRegionUv.xy, canvasRegionUv.zw, sampleDisplayUv);
+    float3 signal = canvasTexture.SampleLevel(canvasSampler, canvasUv, 0).rgb;
+    signal = pow(saturate(signal), max(gamma.xxx, 0.0001));
+
+    float2 groupDx = ddx(groupCoordinate);
+    float2 groupDy = ddy(groupCoordinate);
+    float groupFootprint = max(length(groupDx), length(groupDy));
+    float adaptiveFeather = max(edgeFeather, groupFootprint * safePixelGroupSize * 0.45);
+
+    float2 groupLocalUv = localGroupUv * safePixelGroupSize;
+    float redMask = SportsTwinLedDisk(groupLocalUv, float2(-subpixelSpread, 0), emitterRadius, adaptiveFeather);
+    float greenMask = SportsTwinLedDisk(groupLocalUv, float2(0, 0), emitterRadius, adaptiveFeather);
+    float blueMask = SportsTwinLedDisk(groupLocalUv, float2(subpixelSpread, 0), emitterRadius, adaptiveFeather);
+
+    float2 continuousCanvasUv = lerp(canvasRegionUv.xy, canvasRegionUv.zw, displayUv);
+    float2 continuousCanvasDx = ddx(continuousCanvasUv);
+    float2 continuousCanvasDy = ddy(continuousCanvasUv);
+    float3 continuousSignal =
+        canvasTexture.SampleGrad(canvasSampler, continuousCanvasUv, continuousCanvasDx, continuousCanvasDy).rgb;
+    continuousSignal = pow(saturate(continuousSignal), max(gamma.xxx, 0.0001));
+
+    float safeAntiAliasStart = max(antiAliasStart, 0.001);
+    float safeAntiAliasEnd = max(antiAliasEnd, safeAntiAliasStart + 0.001);
+    float farFieldBlend = smoothstep(safeAntiAliasStart, safeAntiAliasEnd, groupFootprint);
+
+    // A1-A4 are tall transparent advertising panels. Their imported display
+    // faces do not preserve a physical LED-pitch aspect ratio, so a procedural
+    // dot mask is stretched by the mesh UVs. Render these panels as continuous
+    // emissive textures while keeping their independent 672x660 HD canvases.
+    float isTransparentBoardPanel =
+        step(abs(logicalResolution.x - 672.0), 0.5) *
+        step(abs(logicalResolution.y - 660.0), 0.5);
+    farFieldBlend = lerp(farFieldBlend, 1.0, isTransparentBoardPanel);
+
+    // The two 256x256 clock cubes use a sparse seven-segment canvas. A discrete
+    // LED package mask makes those thin strokes disappear at oblique angles.
+    // Keep the seven-segment artwork, but render its emissive signal continuously
+    // so the clock remains readable across the full front-facing hemisphere.
+    float isClockCube =
+        step(abs(logicalResolution.x - 256.0), 0.5) *
+        step(abs(logicalResolution.y - 256.0), 0.5);
+    farFieldBlend = lerp(farFieldBlend, 1.0, isClockCube);
+
+    FSportsTwinLedResult result;
+    float3 discreteEmissive = float3(redMask * signal.r, greenMask * signal.g, blueMask * signal.b);
+    float3 continuousEmissive = continuousSignal * saturate(farFieldFillRatio);
+    result.Emissive = lerp(discreteEmissive, continuousEmissive, farFieldBlend);
+    result.Emissive *= whiteBalance * intensityScale;
+    result.PackageMask = lerp(saturate(redMask + greenMask + blueMask), 1.0, farFieldBlend);
+
+    // The four-sided hanging cube uses 1024x841 faces. Keep a narrow black
+    // cabinet seam at each horizontal edge so beveled corner polygons cannot
+    // sample bright edge texels and appear as a glowing vertical line.
+    float isHangingCube =
+        step(abs(logicalResolution.x - 1024.0), 0.5) *
+        step(abs(logicalResolution.y - 841.0), 0.5);
+    float horizontalEdgePixels =
+        min(saturate(displayUv.x), 1.0 - saturate(displayUv.x)) * safeLogicalResolution.x;
+    float cabinetSeamMask = smoothstep(10.0, 11.0, horizontalEdgePixels);
+    result.Emissive *= lerp(1.0, cabinetSeamMask, isHangingCube);
+    result.PackageMask *= lerp(1.0, cabinetSeamMask, isHangingCube);
+    return result;
+}
+
+FSportsTwinLedResult SportsTwinEvaluateLedPixel(
+    Texture2D canvasTexture,
+    SamplerState canvasSampler,
+    float2 displayUv,
+    float2 logicalResolution,
+    float3 canvasRegionUv,
+    float3 whiteBalance,
+    float gamma,
+    float emitterRadius,
+    float subpixelSpread,
+    float edgeFeather,
+    float intensityScale,
+    float pixelGroupSize,
+    float antiAliasStart,
+    float antiAliasEnd,
+    float farFieldFillRatio)
+{
+    return SportsTwinEvaluateLedPixel(
+        canvasTexture,
+        canvasSampler,
+        displayUv,
+        logicalResolution,
+        float4(canvasRegionUv.xy, canvasRegionUv.z, 1.0),
+        whiteBalance,
+        gamma,
+        emitterRadius,
+        subpixelSpread,
+        edgeFeather,
+        intensityScale,
+        pixelGroupSize,
+        antiAliasStart,
+        antiAliasEnd,
+        farFieldFillRatio);
+}
+
+FSportsTwinLedResult SportsTwinEvaluateLedPixel(
+    Texture2D canvasTexture,
+    SamplerState canvasSampler,
+    float2 displayUv,
+    float2 logicalResolution,
+    float4 canvasRegionUv,
+    float3 whiteBalance,
+    float gamma,
+    float emitterRadius,
+    float subpixelSpread,
+    float edgeFeather,
+    float intensityScale,
+    float pixelGroupSize)
+{
+    return SportsTwinEvaluateLedPixel(
+        canvasTexture,
+        canvasSampler,
+        displayUv,
+        logicalResolution,
+        canvasRegionUv,
+        whiteBalance,
+        gamma,
+        emitterRadius,
+        subpixelSpread,
+        edgeFeather,
+        intensityScale,
+        pixelGroupSize,
+        0.45,
+        1.25,
+        1.0);
+}
+
+FSportsTwinLedResult SportsTwinEvaluateLedPixel(
+    Texture2D canvasTexture,
+    SamplerState canvasSampler,
+    float2 displayUv,
+    float2 logicalResolution,
+    float4 canvasRegionUv,
+    float3 whiteBalance,
+    float gamma,
+    float emitterRadius,
+    float subpixelSpread,
+    float edgeFeather,
+    float intensityScale)
+{
+    return SportsTwinEvaluateLedPixel(
+        canvasTexture,
+        canvasSampler,
+        displayUv,
+        logicalResolution,
+        canvasRegionUv,
+        whiteBalance,
+        gamma,
+        emitterRadius,
+        subpixelSpread,
+        edgeFeather,
+        intensityScale,
+        1.0,
+        0.45,
+        1.25,
+        1.0);
+}
+
+#endif

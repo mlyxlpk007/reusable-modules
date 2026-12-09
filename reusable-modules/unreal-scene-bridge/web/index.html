@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scene Bridge · 导播示例</title>
+  <link rel="stylesheet" href="./console.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./console.js"></script>
+</head>
+<body>
+  <header><h1>Scene Bridge <span>导播示例</span></h1><output id="api-state" role="status">控制服务未连接</output></header>
+  <details class="configuration">
+    <summary>连接设置</summary>
+    <form id="connection-form">
+      <label>控制 API 地址<input id="api-base" type="url" placeholder="留空使用当前网站" autocomplete="off"></label>
+      <label>媒体信令地址<input id="signalling-url" type="url" required autocomplete="off"></label>
+      <button type="submit">应用连接</button>
+    </form>
+    <p>API 与媒体信令可独立部署。更改连接时才重建视频连接。</p>
+  </details>
+  <main>
+    <section class="panel">
+      <div class="panel-heading"><h2>PREVIEW · 六路合成</h2><output id="preview-state" role="status">等待视频连接</output></div>
+      <div class="multiview">
+        <iframe id="preview-video" title="六路合成预监视频" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <div class="camera-tiles" id="camera-tiles" aria-label="选择预监机位"></div>
+      </div>
+      <div class="camera-controls">
+        <label>预监机位<select id="preview-source"></select></label>
+        <div class="ptz" aria-label="预监机位云台控制">
+          <button type="button" data-ptz="left" aria-label="云台向左">←</button>
+          <button type="button" data-ptz="up" aria-label="云台向上">↑</button>
+          <button type="button" data-ptz="down" aria-label="云台向下">↓</button>
+          <button type="button" data-ptz="right" aria-label="云台向右">→</button>
+          <button type="button" data-ptz="out" aria-label="缩小焦距">−</button>
+          <button type="button" data-ptz="in" aria-label="增大焦距">＋</button>
+          <button type="button" data-ptz="reset">复位</button>
+        </div>
+      </div>
+      <p class="hint">主相机由 UE 玩家视角控制，其余五路支持 PTZ。按钮通过 REST 发命令。</p>
+    </section>
+    <section class="panel program">
+      <div class="panel-heading"><h2>PROGRAM</h2><output id="program-state" role="status">等待视频连接</output><button id="fullscreen" type="button">全屏</button></div>
+      <div class="program-picture"><iframe id="program-video" title="Program 输出视频" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+      <div class="actions">
+        <button id="cut" type="button">CUT</button>
+        <button id="auto" type="button">AUTO</button>
+        <button id="program-led" type="button" aria-pressed="false">LED 输出</button>
+      </div>
+      <label class="duration">AUTO 时长（毫秒）<input id="duration" type="number" min="0" max="2000" step="100" value="1000"></label>
+      <dl><dt>播出机位</dt><dd id="program-name">—</dd><dt>LED 路由</dt><dd id="led-state">未请求直播</dd></dl>
+      <p class="hint">LED 按钮请求 UE 内部将 Program GPU 纹理映射到屏幕；此页面不回传解码后的视频帧。</p>
+    </section>
+  </main>
+  <p id="message" class="message" role="status" aria-live="polite"></p>
+</body>
+</html>

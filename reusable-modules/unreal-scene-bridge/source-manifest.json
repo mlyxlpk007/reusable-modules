@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "module": "unreal-scene-bridge",
+  "generatedOn": "2026-12-09",
+  "sourceProject": "Sports Digital Twin",
+  "sourceRevision": "aef92cf48683a5776fa52e07143de9d8a6377504",
+  "sourceIncludesWorkingTreeChanges": true,
+  "sourceNote": "sourceRevision is a baseline only. Source hashes describe the extraction workspace; published hashes describe the adapted module, including new files. No claim is made that the exported content equals that Git commit.",
+  "pathBase": "Module root; sourcePath is relative to the original Sports Digital Twin repository.",
+  "hashAlgorithm": "SHA-256",
+  "excluded": [
+    "source-manifest.json",
+    "**/Binaries/**",
+    "**/Intermediate/**",
+    "**/Saved/**",
+    "**/DerivedDataCache/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/.runtime/**",
+    "**/.vs/**",
+    "**/__pycache__/**",
+    "**/.git/**",
+    "web/vendor/**",
+    "**/*.uasset",
+    "**/*.umap",
+    "**/*.ubulk",
+    "**/*.uexp"
+  ],
+  "fileCount": 61,
+  "totalBytes": 330032,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 173,
+      "sha256": "b1353864fe3acdbd245213489ca15e5e45bcec2cbb728ca1a8234fa4f92e3537"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 1266,
+      "sha256": "1b1416477739bf12ab031db7f2bb8b9047e61e5ad56a727f87509a8131ba1b3e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8026,
+      "sha256": "a9470891c5eb9ecb93e9ab1e7d36fdaf894fc8901466912699a1a38a7dae12e6"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 4433,
+      "sha256": "77dfbfccbf1de2793ec08ae712773b94ad3fd15692767fe38718e58ff787f081"
+    },
+    {
+      "path": "control/Directory.Build.props",
+      "bytes": 270,
+      "sha256": "aa45f8d59de0fc97d2f9d2aa6ea8c42ef78889c74a0434ed8aa03c0352ed1d12"
+    },
+    {
+      "path": "control/README.md",
+      "bytes": 9825,
+      "sha256": "6e78173a89e7079af59a4c373257fba1bcfc6c40b5788e3f2c129d2c1cb8cb38"
+    },
+    {
+      "path": "control/SceneBridge.Checks/Program.cs",
+      "bytes": 9340,
+      "sha256": "79bf23fa23307f162155660d3c2a52ca497bc5c688c707479dd01d3717b0fcc9"
+    },
+    {
+      "path": "control/SceneBridge.Checks/SceneBridge.Checks.csproj",
+      "bytes": 155,
+      "sha256": "d652d3dcceead483385d18e9cc92160f8edd687cb9eeaa2cf0926a9f0350ab99"
+    },
+    {
+      "path": "control/SceneBridge.Control/CameraFrameStore.cs",
+      "bytes": 1456,
+      "sha256": "9cdca4df1136b2707cf06f13679ee846e27351bd8529240aa9a9a5dd222151c6",
+      "sourcePath": "src/SportsTwin.Modules.Cameras/CameraFrameStore.cs",
+      "sourceSha256": "87ca92584c10759c830d8da5c399464cd2898558fa7c19ded3cb640ee3d17840",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "control/SceneBridge.Control/CameraPtzCommandStore.cs",
+      "bytes": 2099,
+      "sha256": "f5b476ae969a5fdef1e9fde6a6aa6b5e551fe1ae78b41efd8f6bb25f4c0eeab6",
+      "sourcePath": "src/SportsTwin.Modules.Cameras/CameraPtzCommandStore.cs",
+      "sourceSha256": "f970274c29d7463196d5f66a0d213a81ee8c9ff0768d760243f7b5cedcd6d709",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "control/SceneBridge.Control/Contracts.cs",
+      "bytes": 3361,
+      "sha256": "3cbb21f9f2fc89232c7f2700c70eec4535b04e452a78d623503cf1bd68106765"
+    },
+    {
+      "path": "control/SceneBridge.Control/DirectorService.cs",
+      "bytes": 5358,
+      "sha256": "da3dbe2e181117673de4171aedc3d668a403d929df2ecaa08326e33da55c9260",
+      "sourcePath": "src/SportsTwin.Modules.Media/DirectorService.cs",
+      "sourceSha256": "6954fba28c8a1022ebb8102aad8fa3a742ffab8445c7599b0e1948607940b2c2",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "control/SceneBridge.Control/InMemoryStores.cs",
+      "bytes": 7586,
+      "sha256": "e06dc5402137d907a3cdb082f068823d797240924d9ae7a7ef04d03aa562aa8b"
+    },
+    {
+      "path": "control/SceneBridge.Control/LedFrameStore.cs",
+      "bytes": 8088,
+      "sha256": "89c35fd4c0ef1d55a5d6f4e3819cad1356dfc3540f63dbcdc374ae6af876cbc7",
+      "sourcePath": "src/SportsTwin.Modules.Displays/LedFrameStore.cs",
+      "sourceSha256": "05e2d62fbc8b71a4988f899730a0d44017e24af81bd19f17a34cbc9a65a49209",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "control/SceneBridge.Control/ProgramLedRouteState.cs",
+      "bytes": 1405,
+      "sha256": "55aba03c4af70f983ab3872a8ca069dbcb5adb8ab37afe65cb61aea67d0a5a94",
+      "sourcePath": "src/SportsTwin.Host/ProgramLedRouteState.cs",
+      "sourceSha256": "8804a12cbb9861b3b3b83d4cae1b82d10790ed9e3493940b2a54d1a121f35af4",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "control/SceneBridge.Control/SceneBridge.Control.csproj",
+      "bytes": 128,
+      "sha256": "ad952c57cd20e8847635fc5e7b95ec734ba83b9c4988304b83445c22cf39ce50"
+    },
+    {
+      "path": "control/SceneBridge.Control/SceneBridgeEndpoints.cs",
+      "bytes": 12051,
+      "sha256": "a2a424b5898ea93c1adce9e6fdbe0a0c09d1e0bee934d78d5d91547d602bb6b5"
+    },
+    {
+      "path": "control/SceneBridge.Control/SceneBridgeOptions.cs",
+      "bytes": 1960,
+      "sha256": "a451bfe97f3f3402c483cccf486248f722cf108c8f916f74d955844359169a0c"
+    },
+    {
+      "path": "control/SceneBridge.Control/VideoMatrix.cs",
+      "bytes": 2170,
+      "sha256": "378e747594b94091c25b5881ec9b208a1a3fd6b1a4ef51119a67c0813bb1f622",
+      "sourcePath": "src/SportsTwin.Modules.Media/VideoMatrix.cs",
+      "sourceSha256": "f72a300dbbaac17a4b4d7c5720343b7e1282e9f97663d7ad090b9a29db2a36ee",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "control/SceneBridge.Sample/Program.cs",
+      "bytes": 3838,
+      "sha256": "0e9a0c9d0c796ed57e9e5f2c0bdf856937b96ca2e4d48e36feb73a7c6e433ef3"
+    },
+    {
+      "path": "control/SceneBridge.Sample/SceneBridge.Sample.csproj",
+      "bytes": 155,
+      "sha256": "d652d3dcceead483385d18e9cc92160f8edd687cb9eeaa2cf0926a9f0350ab99"
+    },
+    {
+      "path": "control/SceneBridge.sln",
+      "bytes": 2013,
+      "sha256": "65faea9bd59693dcd0fbf7d684e7f140ae4d0a23982af465ffdf5cdb8df61d42"
+    },
+    {
+      "path": "control/source-provenance.json",
+      "bytes": 2706,
+      "sha256": "14e0f8a6bbb74739457d4611f8dc731a6a561a1adc22807b6c5198be7565e943"
+    },
+    {
+      "path": "module.json",
+      "bytes": 806,
+      "sha256": "b30d6e4b62e484090e438da89d73111489d42a3fab5d6a533e596711a317dec8"
+    },
+    {
+      "path": "scripts/build-unreal.ps1",
+      "bytes": 585,
+      "sha256": "844076c8cb41ae4774bc21858851ab9fbb8969b4e8dea8058fa6b3e4b39ccc8a"
+    },
+    {
+      "path": "scripts/publish-test-frame.py",
+      "bytes": 1549,
+      "sha256": "09f3e0eede864d0df9cbba1e76e3a977473c79146bfad9531648604036815c05"
+    },
+    {
+      "path": "unreal/EXTRACTION.md",
+      "bytes": 9351,
+      "sha256": "b0e8230b8440a301751f62366a3207b05abd6eca6356902ebb288cfb19fb35e0"
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Shaders/SportsTwinLedPixel.ush",
+      "bytes": 7300,
+      "sha256": "dec964c50ea04c0f4bc4380202a3876d4c58b1588403463d110cb9b9fa246fef",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Shaders/SportsTwinLedPixel.ush",
+      "sourceSha256": "dec964c50ea04c0f4bc4380202a3876d4c58b1588403463d110cb9b9fa246fef",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinCameraDirectorActor.cpp",
+      "bytes": 49425,
+      "sha256": "cb6298d989c7a61b9721aec8074bc9b6baff5872d4630360505f6ae875cd98be",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinCameraDirectorActor.cpp",
+      "sourceSha256": "1038b0bf561bda0742e5a37c346197a02fb4b588f66d4aca3d73d43e7ec6e7e4",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinDisplayComponent.cpp",
+      "bytes": 3657,
+      "sha256": "cfef983d99c8848c8c29cc959d669170e0f327167b02a1fc81a8dcf1742db3ce",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinDisplayComponent.cpp",
+      "sourceSha256": "cfef983d99c8848c8c29cc959d669170e0f327167b02a1fc81a8dcf1742db3ce",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinMappingPackage.cpp",
+      "bytes": 4927,
+      "sha256": "75637b7e6304085639ed40feffbe0a18adb5863adcb9a0345b7d99de65829e63",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinMappingPackage.cpp",
+      "sourceSha256": "75637b7e6304085639ed40feffbe0a18adb5863adcb9a0345b7d99de65829e63",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinRuntimeModule.cpp",
+      "bytes": 643,
+      "sha256": "a76f9cade28fdf6e51eb0cfac8cc24951980a66765d200fe3c372a2cf23a61e5",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinRuntimeModule.cpp",
+      "sourceSha256": "a76f9cade28fdf6e51eb0cfac8cc24951980a66765d200fe3c372a2cf23a61e5",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinRuntimeSubsystem.cpp",
+      "bytes": 28616,
+      "sha256": "7a347458d4e17501b3c1a09019e0234aad60e956ad3d6718f656e355b467768f",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinRuntimeSubsystem.cpp",
+      "sourceSha256": "7a347458d4e17501b3c1a09019e0234aad60e956ad3d6718f656e355b467768f",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinSceneBindings.cpp",
+      "bytes": 2391,
+      "sha256": "a1dc53dd8f559fa5af73b52525884f781df9626c2fd287462b2048aa465aab97"
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinScoreboardDisplay.cpp",
+      "bytes": 50014,
+      "sha256": "947258a7376164e709eff41790c150f90d4d43740ae94674b8f09f607a9a1a68",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Private/SportsTwinScoreboardDisplay.cpp",
+      "sourceSha256": "91f7e261cbd24171cf68de6554e615a113e4fdfadcd89fec3bcc9b3c32e55bea",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinCameraDirectorActor.h",
+      "bytes": 8429,
+      "sha256": "719416a2f5edde8029895bc34bebeb8331872e37c49a80e939c4897ded3e32f4",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinCameraDirectorActor.h",
+      "sourceSha256": "c5dbed345b8240ba4455f9193d35264f7bc294841d23d2e6c8609052e5336040",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinDisplayComponent.h",
+      "bytes": 1645,
+      "sha256": "6c1a4c5e620398c2009d5a084d7effe82fb6d90dfa49cc98c9aff9d03e9cc1bf",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinDisplayComponent.h",
+      "sourceSha256": "6c1a4c5e620398c2009d5a084d7effe82fb6d90dfa49cc98c9aff9d03e9cc1bf",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinMappingPackage.h",
+      "bytes": 1492,
+      "sha256": "9aa3d4a9dbe18d56e0f6d1ac24b68a07f0719982ead5a7438e731ef36f8a28b6",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinMappingPackage.h",
+      "sourceSha256": "9aa3d4a9dbe18d56e0f6d1ac24b68a07f0719982ead5a7438e731ef36f8a28b6",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinRuntimeSubsystem.h",
+      "bytes": 5312,
+      "sha256": "3e26b74de6486f6e4a366117f56fa6fd828b743a091c51cc273feb64d65019da",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinRuntimeSubsystem.h",
+      "sourceSha256": "3e26b74de6486f6e4a366117f56fa6fd828b743a091c51cc273feb64d65019da",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinSceneBindings.h",
+      "bytes": 1664,
+      "sha256": "7f3314d2725439c8a0ccdc9b96916968a3500a242069cff00f410f5e457b1ac4"
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinScoreboardDisplay.h",
+      "bytes": 7732,
+      "sha256": "09d99c0d13603caa9572023dcafe4c3ccbec0bcffe6f53dfc1d337060385f980",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinScoreboardDisplay.h",
+      "sourceSha256": "5194f71e5ca02baa5010411736987e59711c9dbdaccdaa3422bd7d72935eb858",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinTypes.h",
+      "bytes": 5752,
+      "sha256": "24a716918e41a309b0dc3843626fe9e4c7959f8f1d17ddfe999e27335f2f11eb",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/Public/SportsTwinTypes.h",
+      "sourceSha256": "24a716918e41a309b0dc3843626fe9e4c7959f8f1d17ddfe999e27335f2f11eb",
+      "sourceMatchesPublished": true
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/SportsTwinRuntime.Build.cs",
+      "bytes": 731,
+      "sha256": "e008a4f07f22b269d120f704d4681df668e4d0fdb052b57c4e33997b748420fb",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/Source/SportsTwinRuntime/SportsTwinRuntime.Build.cs",
+      "sourceSha256": "f8a080c99f6d80fd9107e3466b5c94c06e2c639412f15cb5490e40020c78e522",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "unreal/Plugins/SportsTwinRuntime/SportsTwinRuntime.uplugin",
+      "bytes": 598,
+      "sha256": "e32284ffdb6b19c4c70dfdd21e8574b00c5310d6c6660e0175f2a6af3ced0de0",
+      "sourcePath": "unreal/Plugins/SportsTwinRuntime/SportsTwinRuntime.uplugin",
+      "sourceSha256": "5f079b098d539e69266c0c6d9790f7554ae0521efb3000c583dc875549024d1c",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "unreal/SceneBridgeDemo/Config/DefaultEngine.ini",
+      "bytes": 397,
+      "sha256": "baa46bdc3c4b9eb3a7219d3ecae7be1cb1e8e98e685c24c8779551a5cf5b5ee1"
+    },
+    {
+      "path": "unreal/SceneBridgeDemo/SceneBridgeDemo.uproject",
+      "bytes": 561,
+      "sha256": "b42039e29c1aac6ac95e320334f67f0d116fb94b76177cf65c7b387525a8df5d"
+    },
+    {
+      "path": "unreal/SceneBridgeDemo/Source/SceneBridgeDemo.Target.cs",
+      "bytes": 391,
+      "sha256": "371570104cd507442fabbb717f71e73c4044f0a470dd2c05ba3eded09b03a497"
+    },
+    {
+      "path": "unreal/SceneBridgeDemo/Source/SceneBridgeDemo/SceneBridgeDemo.Build.cs",
+      "bytes": 320,
+      "sha256": "14308f40b8f008ef84a80bcbdda3ef1ee046f1e4ea238a9ce7c22f16aab92d35"
+    },
+    {
+      "path": "unreal/SceneBridgeDemo/Source/SceneBridgeDemo/SceneBridgeDemo.cpp",
+      "bytes": 126,
+      "sha256": "3cf2cadfdfd1bffbe82438ebb43b478092ec52ea643ea2f6b36bacdcebd8a29c"
+    },
+    {
+      "path": "unreal/SceneBridgeDemo/Source/SceneBridgeDemoEditor.Target.cs",
+      "bytes": 405,
+      "sha256": "7ff1116f5b22020d45de76f57dd817f7900f0f5098864e92f3149d56aeb60127"
+    },
+    {
+      "path": "unreal/Scripts/create_demo_scene.py",
+      "bytes": 7629,
+      "sha256": "33cc5b9598273024aca553025e9fff91fea5d866f25951c28b6e06c2aa67e9ba"
+    },
+    {
+      "path": "web/.gitignore",
+      "bytes": 204,
+      "sha256": "4bd361a6e995f5e2f349b68406a1ba5883fe4c01259a6fd3830e410adf6c2bcd"
+    },
+    {
+      "path": "web/README.md",
+      "bytes": 5583,
+      "sha256": "60f98526e24f85ccc128882c9f1804f62288b07a37381d60eea9371e4f378ec9"
+    },
+    {
+      "path": "web/config.js",
+      "bytes": 702,
+      "sha256": "f2a381236d42b91e7b0c4b665eefe3aeaf6bd1b28ff4b0c831dd97506efa7d6f"
+    },
+    {
+      "path": "web/console.css",
+      "bytes": 3114,
+      "sha256": "ddfb5919095282107451274f6529a1288af13b828bf52af88450c823da61b920"
+    },
+    {
+      "path": "web/console.js",
+      "bytes": 9842,
+      "sha256": "b015ac561641b1d47fcf625630478f8cec24067cde480a63d3e2af7ccc54d222",
+      "sourcePath": "src/SportsTwin.Host/wwwroot/director-v2.js",
+      "sourceSha256": "c08046401abe20161003457972bfecfc0b068d1f1079937e838b44ad6d8c5a89",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 3434,
+      "sha256": "f7b8c4b49db4f5935ad11bfc49fac416e8e2d5a7d8dbde6756245b9b36bec69b"
+    },
+    {
+      "path": "web/pixel-stream-player.html",
+      "bytes": 868,
+      "sha256": "5ddf739295715be2ae0929faf7db77673e7ccfc79583e8a3b67a2cdf991d1dd2",
+      "sourcePath": "src/SportsTwin.Host/wwwroot/pixel-stream-player.html",
+      "sourceSha256": "b8940b881487945c706fdb5cd3a9260c5122879aba7e57cdbc26329580708551",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "web/pixel-stream-player.js",
+      "bytes": 2199,
+      "sha256": "56712d44644945626efacf411f00fddd2929444e665277a0bda96fabe714a901",
+      "sourcePath": "src/SportsTwin.Host/wwwroot/pixel-stream-player.js",
+      "sourceSha256": "a90ed772731cffdffb266c605ba07a5139952913c9254ace34e26b995f189feb",
+      "sourceMatchesPublished": false
+    },
+    {
+      "path": "web/prepare-frontend.ps1",
+      "bytes": 1775,
+      "sha256": "a04d8261ea0eaf5fc1e9d6b03e2bacd05e9fdd9fdeb71bb3e4b79f5b6d0b1553"
+    }
+  ],
+  "lineEndings": "Published text uses LF; .gitattributes preserves LF on checkout."
+}

@@ -1,0 +1,25 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Unreal Scene Bridge",
+  "Description": "Reusable scene-display, camera-control and Pixel Streaming 2 bridge extracted from Sports Digital Twin.",
+  "Category": "Virtual Production",
+  "CreatedBy": "Sports Digital Twin",
+  "CanContainContent": true,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "SportsTwinRuntime",
+      "Type": "Runtime",
+      "LoadingPhase": "PostConfigInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "PixelStreaming2",
+      "Enabled": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Virtual Production",
+  "Description": "Minimal consumer of the extracted scene/video bridge; no arena assets required.",
+  "AdditionalPluginDirectories": ["../Plugins"],
+  "Modules": [{"Name": "SceneBridgeDemo", "Type": "Runtime", "LoadingPhase": "Default"}],
+  "Plugins": [
+    {"Name": "SportsTwinRuntime", "Enabled": true},
+    {"Name": "PixelStreaming2", "Enabled": true},
+    {"Name": "PythonScriptPlugin", "Enabled": true},
+    {"Name": "EditorScriptingUtilities", "Enabled": true}
+  ]
+}

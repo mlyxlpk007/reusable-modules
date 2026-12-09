@@ -1,0 +1,11 @@
+**/Binaries/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+**/bin/
+**/obj/
+**/__pycache__/
+.vs/
+.runtime/
+web/vendor/epic-pixel-streaming/
+unreal/SceneBridgeDemo/Content/

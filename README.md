@@ -11,3 +11,4 @@ engineering-library
 | [dotWYSIWYG](./reusable-modules/dotwysiwyg/README.md) | 富文本编辑器、所见即所得、WYSIWYG、RTF、RichEdit、Avalonia、字体颜色、段落对齐 | C# | Windows / .NET 10 / Avalonia 12.1.4 |
 | [WebWYSIWYG](./reusable-modules/webwysiwyg/README.md) | XStudio、LED 节目、所见即所得、逻辑像素、Canvas、RTF、JSON 播放包 | JavaScript、JSX、CSS | Web / React 18 |
 | [3D Earth](./reusable-modules/3d-earth/README.md) | 3D 地球、粒子地球、Particle Globe、旋转、Three.js、WebGL、登录背景 | JavaScript、GLSL | Web / WebGL 2 |
+| [3D 场景数据与视频交互桥](./reusable-modules/unreal-scene-bridge/README.md) | UE5、3D 场景数据交互、相机 PTZ、导播、Program、Multiview、Pixel Streaming、WebRTC、LED 联动、GPU 纹理 | C++、C#、JavaScript、Python、HLSL | Windows / UE 5.8 / .NET 8 / Web |
